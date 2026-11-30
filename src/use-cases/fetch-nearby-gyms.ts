@@ -8,7 +8,7 @@ import type { GymsRepository } from "@/repositories/gyms-repository.js";
 interface FetchNearbyGymsUseCaseRequest {
   userLatitude: number;
   userLongitude: number;
-  page: number;
+  page?: number;
 }
 
 interface FetchNearbyGymsUseCaseResponse {
