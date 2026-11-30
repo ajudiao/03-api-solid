@@ -1,10 +1,14 @@
 import type { FastifyInstance } from "fastify";
 import { register } from "./controllers/register.js";
 import { authenticate } from "./controllers/authenticate.js";
-import { getUserProfile } from "./controllers/get-user-profile.js";
+import { profile } from "./controllers/profile.js";
+import { verifyJwt } from "./middlewares/verify-jwt.js";
 
 export async function appRoutes(app: FastifyInstance) {
-  app.get("/users/:id", getUserProfile);
   app.post("/users", register);
   app.post("/sessions", authenticate);
+
+
+  /** Authenticated */
+  app.get("/me", { onRequest: [verifyJwt] }, profile);
 }

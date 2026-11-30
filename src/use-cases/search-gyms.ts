@@ -1,8 +1,4 @@
-import { UserAlreadyExistsError } from "@/use-cases/error/user-already-exists-error.js";
-import type { Gym, User } from "@/generated/prisma/client.js";
-import type { UserRepository } from "@/repositories/user-repository.js";
-import type { RegisterUseCaseRequest } from "@/types/register.js";
-import { hash } from "bcryptjs";
+import type { Gym } from "@/generated/prisma/client.js";
 import type { GymsRepository } from "@/repositories/gyms-repository.js";
 
 interface SearchGymsUseCaseRequest {

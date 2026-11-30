@@ -28,6 +28,7 @@
     "vitest": "5.0.5"
   },
   "dependencies": {
+    "@fastify/jwt": "10.2.9",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "@types/bcrypt": "^6.0.0",
