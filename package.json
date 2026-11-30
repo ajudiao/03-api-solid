@@ -4,15 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start:dev": "tsx watch src/server.ts",
-    "build": "tsup src/server.ts --format esm --clean",
-    "start": "node dist/server.js",
     "test": "vitest run --project unit",
     "test:e2e": "vitest run --project e2e",
     "test:watch": "vitest watch --project unit",
     "test:e2e:watch": "vitest watch --project e2e",
     "test:coverage": "vitest run --coverage",
-    "test:ui": "vitest --ui"
+    "test:ui": "vitest --ui",
+    "test:create-prisma-environment": "npm link ./prisma/vitest-enviroment-prisma",
+    "test:install-prisma-environment": "npm link vitest-environment-prisma",
+    "pretest:e2e": "run-s test:create-prisma-environment test:install-prisma-environment"
   },
   "keywords": [],
   "author": "",
@@ -34,6 +34,7 @@
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "@types/bcrypt": "^6.0.0",
+    "@types/supertest": "7.2.1",
     "bcryptjs": "^3.0.3",
     "dayjs": "1.11.23",
     "dotenv": "18.0.9",
