@@ -19,13 +19,13 @@ describe("Fetch Check Ins History Use Case", () => {
       });
     }
 
-    const { checkIn } = await sut.execute({
+    const { checkIns } = await sut.execute({
       userId: "user-01",
       page: 2,
     });
 
-    expect(checkIn).toHaveLength(2);
-    expect(checkIn).toEqual([
+    expect(checkIns).toHaveLength(2);
+    expect(checkIns).toEqual([
       expect.objectContaining({ gym_id: "gym-21" }),
       expect.objectContaining({ gym_id: "gym-22" }),
     ]);

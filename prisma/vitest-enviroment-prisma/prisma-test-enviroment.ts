@@ -1,4 +1,3 @@
-import { prisma } from "@/lib/prisma.js";
 import { execSync } from "child_process";
 import { randomUUID } from "crypto";
 import "dotenv/config";
@@ -35,6 +34,8 @@ export default <Environment>{
         cause: error,
       });
     }
+
+    const { prisma } = await import("@/lib/prisma.js");
 
     return {
       teardown: async () => {

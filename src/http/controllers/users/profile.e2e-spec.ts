@@ -1,7 +1,7 @@
 import { app } from "@/app.js";
+import { createAndAuthenticateUser } from "@/utils/tests/create-and-authenticate-user.js";
 import request from "supertest";
 import { describe, beforeAll, afterAll, expect, it } from "vitest";
-import { email } from "zod";
 
 describe("Register (e2e)", () => {
   beforeAll(async () => {
@@ -12,34 +12,20 @@ describe("Register (e2e)", () => {
     await app.close();
   });
 
-  it("should be able to get profile", async () => {
-    const randon = Math.random();
-    await request(app.server)
-      .post("/users")
-      .send({
-        name: "Andre Test",
-        email: `teste${randon}@gmail.com`,
-        password: "123456",
-      });
+  it("should be able to create a gym", async () => {
+    const { token } = await createAndAuthenticateUser();
 
-    const authResponse = await request(app.server)
-      .post("/sessions")
-      .send({
-        email: `teste${randon}@gmail.com`,
-        password: "123456",
-      });
-
-    const { token } = authResponse.body;
-
-    const profileResponse = await request(app.server)
+    const response = await request(app.server)
       .get("/me")
       .set("Authorization", `Bearer ${token}`)
       .send();
 
-    expect(profileResponse.statusCode).toEqual(200);
-    expect(profileResponse.body.user).toEqual(
+    expect(response.statusCode).toEqual(200);
+    expect(response.body).toEqual(
       expect.objectContaining({
-        email: `teste${randon}@gmail.com`,
+        user: expect.objectContaining({
+          email: "john.doe@gmail.com",
+        }),
       }),
     );
   });
