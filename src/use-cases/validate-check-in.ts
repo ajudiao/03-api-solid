@@ -1,10 +1,5 @@
-import type { UserRepository } from "@/repositories/user-repository.js";
 import type { CheckIn } from "@/generated/prisma/client.js";
 import type { CheckInsRepository } from "@/repositories/check-in-repository.js";
-import type { GymsRepository } from "@/repositories/gyms-repository.js";
-import { getDistanceBetweenCoordinates } from "@/utils/get-distance-between-coordinate.js";
-import { MaxDistanceError } from "./error/max-distance-error.js";
-import { MaxNumberOfCheckInsError } from "./error/max-number-of-check-ins-error.js";
 import { ResourceNotFoundError } from "./error/resource-not-found-error.js";
 import dayjs from "dayjs";
 import { LateCheckInValidationError } from "./error/late-check-in-validation-error.js";

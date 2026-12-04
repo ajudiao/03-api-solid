@@ -3,7 +3,7 @@ import { makeSearchGymsUseCase } from "@/use-cases/factories/make-search-gyms-us
 import type { FastifyReply, FastifyRequest } from "fastify";
 
 export async function search(request: FastifyRequest, reply: FastifyReply) {
-      const searchQueryValidation = searchQuerySchema.safeParse(request.params);
+  const searchQueryValidation = searchQuerySchema.safeParse(request.query);
 
   if (!searchQueryValidation.success) {
     return reply.status(400).send({

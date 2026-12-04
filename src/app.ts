@@ -4,11 +4,13 @@ import { env } from "./config/env.js";
 import fastifyJwt from "@fastify/jwt";
 import { usersRoutes } from "./http/controllers/users/routes.js";
 import { gymsRoutes } from "./http/controllers/gyms/routes.js";
+import { checkInsRoutes } from "./http/controllers/check-ins/routes.js";
 
 export const app = fastify();
 
 app.register(usersRoutes);
 app.register(gymsRoutes)
+app.register(checkInsRoutes)
 
 app.register(fastifyJwt, {
   secret: env.JWT_SECRET,

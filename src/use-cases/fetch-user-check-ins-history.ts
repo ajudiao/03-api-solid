@@ -8,7 +8,7 @@ interface FetchCheckInsHistoryUseCaseRequest {
 }
 
 interface FetchCheckInsHistoryUseCaseResponse {
-  checkIn: CheckIn[];
+  checkIns: CheckIn[];
 }
 
 export class FetchCheckInsHistoryUseCase {
@@ -24,7 +24,7 @@ export class FetchCheckInsHistoryUseCase {
     );
 
     return {
-      checkIn: checkIns,
+      checkIns,
     };
   }
 }
