@@ -3,7 +3,7 @@ import { createAndAuthenticateUser } from "@/utils/tests/create-and-authenticate
 import request from "supertest";
 import { describe, beforeAll, afterAll, expect, it } from "vitest";
 
-describe("Register (e2e)", () => {
+describe("Search Gyms (e2e)", () => {
   beforeAll(async () => {
     await app.ready();
   });
@@ -12,7 +12,7 @@ describe("Register (e2e)", () => {
     await app.close();
   });
 
-  it("should be able to search for gyms", async () => {
+  it("should be able to search gyms by title", async () => {
     const { token } = await createAndAuthenticateUser();
 
     await request(app.server)

@@ -12,7 +12,7 @@ export async function register(request: FastifyRequest, reply: FastifyReply) {
     });
   }
 
-  const { name, email, password } = bodyValidation.data;
+  const { name, email, password, role } = bodyValidation.data;
 
   try {
     const registerUseCase = makeRegisterUserCase();
@@ -21,6 +21,7 @@ export async function register(request: FastifyRequest, reply: FastifyReply) {
       name,
       email,
       password,
+      role,
     });
   } catch (error) {
     if (error instanceof UserAlreadyExistsError) {

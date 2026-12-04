@@ -1,7 +1,15 @@
-import type { Gym } from "@/generated/prisma/client.js";
+import { Prisma, type Gym } from "@/generated/prisma/client.js";
 import type { GymCreateInput } from "@/generated/prisma/models/Gym.js";
 import type { GymsRepository } from "../gyms-repository.js";
 import { prisma } from "@/lib/prisma.js";
+import { env } from "@/config/env.js";
+
+const databaseSchema =
+  new URL(env.DATABASE_URL).searchParams.get("schema") ?? "public";
+
+function quoteIdentifier(identifier: string): string {
+  return `"${identifier.replaceAll('"', '""')}"`;
+}
 
 export class PrismaGymsRepository implements GymsRepository {
   async create(data: GymCreateInput): Promise<Gym> {
@@ -20,7 +28,13 @@ export class PrismaGymsRepository implements GymsRepository {
 
     return gym;
   }
-  async search({ query, page }: { query: string; page: number }): Promise<Gym[]> {
+  async search({
+    query,
+    page,
+  }: {
+    query: string;
+    page: number;
+  }): Promise<Gym[]> {
     const gyms = prisma.gym.findMany({
       where: {
         title: {
@@ -40,6 +54,25 @@ export class PrismaGymsRepository implements GymsRepository {
     latitude: number;
     longitude: number;
   }): Promise<Gym[]> {
-    throw new Error("Method not implemented.");
+    const gymsTable = Prisma.raw(
+      `${quoteIdentifier(databaseSchema)}."gyms"`,
+    );
+
+    const gyms = await prisma.$queryRaw<Gym[]>`
+    SELECT * FROM ${gymsTable}
+    WHERE (
+      6371 * acos(
+        LEAST(1, GREATEST(-1,
+          cos(radians(${latitude})) *
+          cos(radians(latitude)) *
+          cos(radians(longitude) - radians(${longitude})) +
+          sin(radians(${latitude})) *
+          sin(radians(latitude))
+        ))
+      )
+    ) <= 10
+  `;
+
+    return gyms;
   }
 }

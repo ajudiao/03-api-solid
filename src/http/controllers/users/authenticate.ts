@@ -26,9 +26,18 @@ export async function authenticate(
     });
 
     const token = await reply.jwtSign({}, { sign: { sub: result.user.id } });
+    const refreshToken = await reply.jwtSign(
+      {},
+      { sign: { sub: result.user.id, expiresIn: "7d" } },
+    );
 
 
-  return reply.status(200).send({
+  return reply.setCookie("refreshToken", refreshToken, {
+    path: "/",
+    httpOnly: true, // The cookie will only be accessible by the server, not by client-side JavaScript.
+    secure: true, // The cookie will only be sent over HTTPS connections.
+    sameSite: true, // The cookie will only be sent in requests originating from the same site.
+  }).status(200).send({
     token,
   });
     

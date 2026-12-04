@@ -3,7 +3,8 @@ import { makeFetchNearbyGymsUseCase } from "@/use-cases/factories/make-fetch-nea
 import type { FastifyReply, FastifyRequest } from "fastify";
 
 export async function nearby(request: FastifyRequest, reply: FastifyReply) {
-  const searchQueryValidation = nearbySchema.safeParse(request.params);
+
+  const searchQueryValidation = nearbySchema.safeParse(request.query);
 
   if (!searchQueryValidation.success) {
     return reply.status(400).send({

@@ -15,6 +15,7 @@ export class RegisterUseCase {
     name,
     email,
     password,
+    role
   }: RegisterUseCaseRequest): Promise<RegisterUseCaseResponse> {
     const userWithSameEmail = await this.userRepository.findByEmail(email);
 
@@ -28,6 +29,7 @@ export class RegisterUseCase {
       name,
       email,
       password_hash: passwordHash,
+      role,
     });
 
     return {
