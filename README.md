@@ -66,3 +66,7 @@ API REST para uma aplicação de gestão de check-ins em academias, inspirada no
 | description | TEXT | Descrição |
 | phone | VARCHAR | Contacto telefónico |
 | latitude | DECIMAL | Latitude da academia
+
+## Testes E2E
+
+Os testes E2E usam PostgreSQL e um schema temporário. Consulte [a documentação de testes E2E](./docs/testes-e2e.md) para configurar a conexão e conhecer os limites desse isolamento.
