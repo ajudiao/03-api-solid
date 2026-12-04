@@ -25,10 +25,13 @@ export async function authenticate(
       password,
     });
 
-    const token = await reply.jwtSign({}, { sign: { sub: result.user.id } });
+    const token = await reply.jwtSign({ role: result.user.role, sub: result.user.id });
     const refreshToken = await reply.jwtSign(
-      {},
-      { sign: { sub: result.user.id, expiresIn: "7d" } },
+      {
+        role: result.user.role,
+        sub: result.user.id,
+      },
+      { sign: { expiresIn: "7d" } },
     );
 
 

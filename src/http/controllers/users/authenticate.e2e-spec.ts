@@ -3,7 +3,7 @@ import request from "supertest";
 import { describe, beforeAll, afterAll, expect, it } from "vitest";
 import { email } from "zod";
 
-describe("Register (e2e)", () => {
+describe("Authenticate (e2e)", () => {
   beforeAll(async () => {
     await app.ready();
   });

@@ -4,6 +4,8 @@ import { createCheckIn } from "./create.js";
 import { historyCheckIn } from "./history.js";
 import { metrics } from "./metrics.js";
 import { validateCheckIn } from "./validate.js";
+import { verifyUserRole } from "@/http/middlewares/verify-user-role.js";
+import { app } from "@/app.js";
 
 
 export async function checkInsRoutes(app: FastifyInstance) {
@@ -14,5 +16,5 @@ export async function checkInsRoutes(app: FastifyInstance) {
     app.get("/check-ins/history", historyCheckIn)
     app.get("/check-ins/metrics", metrics)
 
-    app.patch("/check-ins/:checkInId/validate", validateCheckIn)
+    app.patch("/check-ins/:checkInId/validate", { onRequest: [verifyUserRole("ADMIN")] }, validateCheckIn)
 }
